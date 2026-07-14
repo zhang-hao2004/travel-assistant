@@ -1,0 +1,35 @@
+# Render Blueprint — 一键部署配置
+# 使用方式：Render Dashboard → Blueprint → 上传此文件
+# 单容器部署：前后端都在一个服务中，Streamlit 对外提供访问
+
+services:
+  - type: web
+    name: travel-assistant
+    runtime: docker
+    dockerfilePath: ./Dockerfile.single
+    plan: free
+    envVars:
+      - key: DASHSCOPE_API_KEY
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: ZHIPU_API_KEY
+        sync: false
+      - key: VISION_PRIMARY
+        value: qwen-vl-max
+      - key: VISION_FALLBACK
+        value: glm-4v-plus-0111
+      - key: LLM_MODEL
+        value: deepseek-chat
+      - key: LLM_BASE_URL
+        value: https://api.deepseek.com/v1
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CHROMA_DB_PATH
+        value: ./chroma_data
+      - key: EMBEDDING_MODEL
+        value: BAAI/bge-small-zh
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    healthCheckPath: /
+    autoDeploy: yes
